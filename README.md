@@ -1,66 +1,65 @@
-#CIS-ET-RSVP-代码
-用于刑事调查场景中目击者单目标与多目标识别的 RSVP 脑电数据集
-#用于RSVP分类的EEGNet
+#CIS-ET-RSVP-Code
+# EEGNet for RSVP Classification
 
-##概述
-此仓库包含用于基于深度学习方法处理和分类脑电图信号的工具，专为 RSVP（快速序列视觉呈现）范式而设计。
+## Overview
+This repository contains tools for EEG signal processing and classification using deep learning approaches, specifically designed for RSVP (Rapid Serial Visual Presentation) paradigms.
 
-##脚本
+## Scripts
 
 ### 1. BIDS-process.py
-**目的**：将BIDS格式的脑电数据转换为CSV格式，并进行事件标记对齐。
+**Purpose**: Converts BIDS-formatted EEG data to CSV format and performs event marker alignment.
 
 **Features**:
--将BrainVision BIDS格式转换为可兼容下游处理的CSV格式
--根据时间戳将脑电图信号与事件标记对齐
--同时支持单目标（10次试验）和多目标（20次试验）任务
--处理标记类型：0（非目标），1（目标1），2（目标2，仅限MultiTarget）
--生成处理汇总报告
+- Converts BrainVision BIDS format to CSV compatible with downstream processing
+- Aligns EEG signals with event markers based on timestamps
+- Supports both SingleTarget (10 trials) and MultiTarget (20 trials) tasks
+- Handles marker types: 0 (non-target), 1 (target 1), 2 (target 2, MultiTarget only)
+- Generates processing summary reports
 
 **Configuration**:
-编辑文件顶部的配置部分：
+Edit the configuration section at the top of the file:
 ```python
-TARGET_SUBJECT = "01" # 要处理的科目ID
-TARGET_TASK = "SingleTarget" # 任务类型
-BIDS_ROOT = './bids_data' # BIDS根目录
+TARGET_SUBJECT = "01"  # Subject ID to process
+TARGET_TASK = "SingleTarget"  # Task type
+BIDS_ROOT = './bids_data'  # BIDS root directory
 ```
 
-**使用方法**:
+**Usage**:
 ```bash
 python BIDS-process.py
 ```
 
-**输出**:
--带有事件标记的已转换EEG CSV文件
--配准后的事件文件
--处理汇总统计信息
+**Output**:
+- Converted EEG CSV files with event markers
+- Aligned event files
+- Processing summary statistics
 
 ### 2. EEGNet-RSVP.py
-**目的**：训练并评估EEGNet模型，以对RSVP脑电图信号进行二分类。
+**Purpose**: Trains and evaluates EEGNet model for binary classification of RSVP EEG signals.
 
-**功能**:
--实现标准EEGNet架构
--针对不平衡数据集的自动类别权重平衡
+**Features**:
+- Implements standard EEGNet architecture
+- Automatic class weight balancing for imbalanced datasets
+- Real-time monitoring of training metrics (BA, TPR, FPR, AUC)
+- Saves best model based on Balanced Accuracy
+- GPU/CPU support with automatic detection
 
--基于平衡准确率保存最佳模型
--支持GPU/CPU并自动检测
-
-**配置**:
-编辑Config`类：
+**Configuration**:
+Edit the `Config` class:
 ```python
-data_path = './data' # 数据目录
-output_excel = './results/eegnet_results.xlsx' # 结果输出
-通道数 = 8 # 脑电通道数
-
-训练轮次 = 200 # 训练轮次
+data_path = './data'  # Data directory
+output_excel = './results/eegnet_results.xlsx'  # Results output
+Chans = 8  # Number of EEG channels
+Samples = 250  # Time samples
+epochs = 200  # Training epochs
 ```
 
-**使用方法**:
+**Usage**:
 ```bash
 python EEGNet-RSVP.py
 ```
 
-**输出**:
+**Output**:
 - Excel file with per-subject performance metrics
 - Training logs with periodic testing
 
