@@ -4,7 +4,7 @@ Analysis code accompanying the manuscript **An RSVP-EEG dataset for single- and 
 
 ## Overview
 
-This repository (`CIS-ET-RSVP-Code`) provides utilities for reading and converting BIDS-organized electroencephalography (EEG) recordings acquired during rapid serial visual presentation (RSVP), and an EEGNet-based binary classification benchmark.
+This repository (`FFR-RSVP-Code`) provides utilities for reading and converting BIDS-organized electroencephalography (EEG) recordings acquired during rapid serial visual presentation (RSVP), and an EEGNet-based binary classification benchmark.
 
 The dataset described in the manuscript comprises 32 healthy young adults, two experimental sessions per participant, eight EEG channels (Fpz, F3, F4, FCz, POz, O1, Oz and O2), an original sampling rate of 1000 Hz, and a nominal stimulus presentation rate of 10 Hz. The single- and dual-target tasks contain 53,760 and 56,320 visual stimulus events, respectively (110,080 in total). Event labels describe designated stimulus categories, not independently verified behavioral recognition outcomes.
 
@@ -199,7 +199,7 @@ Lawhern, V. J. et al. EEGNet: a compact convolutional neural network for EEG-bas
 
 ## Code availability and license
 
-Source repository: https://github.com/Luser-hub/CIS-ET-RSVP-Code
+Source repository: https://github.com/Luser-hub/FFR-RSVP-Code
 
 The code is provided for research purposes. No explicit software license is specified here; contact the repository owner for reuse and redistribution permissions. The dataset license is separate and is specified in the OpenNeuro record.
 
