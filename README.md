@@ -1,6 +1,6 @@
 # RSVP-EEG Dataset for Single- and Dual-Target Detection of Familiar Faces
 
-Analysis code accompanying the Data Descriptor **An RSVP-EEG dataset for single- and dual-target detection of familiar faces** (manuscript in preparation for submission to *Scientific Data*).
+Analysis code accompanying the manuscript **An RSVP-EEG dataset for single- and dual-target detection of familiar faces**.
 
 ## Overview
 
@@ -11,10 +11,10 @@ The dataset described in the manuscript comprises 32 healthy young adults, two e
 ## Data availability
 
 - Repository: [OpenNeuro](https://openneuro.org/datasets/ds007683/versions/1.0.2)
-- Dataset identifier and version listed in the manuscript: `ds007683`, `1.0.2`
-- Dataset DOI listed in the manuscript: [10.18112/openneuro.ds007683.v1.0.2](https://doi.org/10.18112/openneuro.ds007683.v1.0.2)
+- Dataset identifier and release version: `ds007683`, `1.0.2`
+- Dataset DOI: [10.18112/openneuro.ds007683.v1.0.2](https://doi.org/10.18112/openneuro.ds007683.v1.0.2)
 
-Consult the repository metadata for the dataset title, BIDS specification version, license and access conditions. The dataset release version is distinct from the BIDS specification version. The identifiers above should be checked against the final public dataset record before submission.
+Consult the repository metadata for the dataset title, BIDS specification version, license and access conditions. The dataset release version is distinct from the BIDS specification version.
 
 ## Repository contents
 
@@ -24,7 +24,7 @@ Consult the repository metadata for the dataset title, BIDS specification versio
 | `EEGNet-RSVP.py` | Trains and evaluates a subject-specific EEGNet binary classifier using separate training and test partitions. |
 | `README.md` | Installation, input data, evaluation protocol and usage instructions. |
 
-The EEGNet script supplied here supports **binary classification only**. It does not implement dual-target three-class classification, the other benchmark networks, ERP statistics, channel ablation or SHAP analysis. Additional scripts and preprocessing documentation are required to reproduce those analyses in the manuscript.
+The current repository covers BIDS data conversion and the EEGNet binary classification benchmark. Dual-target three-class classification, other benchmark models, ERP statistics, channel ablation and SHAP analysis are outside the scope of the scripts currently provided.
 
 ## Installation
 
@@ -34,7 +34,7 @@ Use a Python environment compatible with the selected TensorFlow 2.x version. Th
 python -m pip install tensorflow numpy pandas h5py scikit-learn mne mne-bids openpyxl
 ```
 
-The EEGNet script automatically detects available GPUs and otherwise uses the CPU. GPU support depends on the TensorFlow installation and operating system. The package list above is not a verified, version-pinned reproduction environment. Record the exact Python and package versions used for the final benchmark (for example, `python -m pip freeze > requirements.txt`).
+The EEGNet script automatically detects available GPUs and otherwise uses the CPU. GPU support depends on the TensorFlow installation and operating system. The installation command specifies required packages rather than a version-pinned environment. To record the installed environment, use `python -m pip freeze > requirements.txt`.
 
 ## 1. BIDS data conversion
 
@@ -139,7 +139,7 @@ lr = 0.005
 selection_mode = 'fixed'
 ```
 
-The distributed script defaults to `n_subjects = 1` for a single-subject run. Set it to `32` to evaluate subjects S01–S32. Fix the protocol and hyperparameters before inspecting test outcomes.
+The distributed script defaults to `n_subjects = 1` for a single-subject run. Set it to `32` to evaluate subjects S01–S32.
 
 ### Architecture and training settings
 
@@ -177,7 +177,7 @@ The script writes participant-level results to `./results/eegnet_results_correct
 - **FPR**: false positive rate.
 - **AUC**: area under the binary ROC curve, computed from target-class probabilities.
 
-Training logs display loss and accuracy; test metrics are reported only after training. The console reports the mean metrics across successfully completed subjects. Check that all 32 subjects completed successfully before reporting dataset-level results. Calculate participant-level sample standard deviations (ddof=1) from the Excel file when reporting mean ± SD in the manuscript. The script does not set a global random seed; repeated runs may therefore differ.
+Training logs display loss and accuracy; test metrics are reported only after training. The console reports the mean metrics across successfully completed subjects. The exported participant-level metrics can be used to calculate the mean and sample standard deviation (ddof=1). The script does not set a global random seed; repeated runs may therefore differ.
 
 ### Optional validation-based selection (not the default manuscript protocol)
 
@@ -201,6 +201,6 @@ Lawhern, V. J. et al. EEGNet: a compact convolutional neural network for EEG-bas
 
 Source repository: https://github.com/Luser-hub/CIS-ET-RSVP-Code
 
-The original repository describes the code as provided for research purposes. A specific software license is not established by that statement; consult the repository owner for reuse and redistribution permissions until an explicit license is added. The data license is separate and is specified in the OpenNeuro record.
+The code is provided for research purposes. No explicit software license is specified here; contact the repository owner for reuse and redistribution permissions. The dataset license is separate and is specified in the OpenNeuro record.
 
-For the final manuscript, archive the exact code version used to generate the reported results, together with its preprocessing scripts, configuration and dependency versions, and cite the release or archived DOI. The revised evaluation protocol should be used to regenerate the benchmark results before they are reported in the manuscript.
+When citing this code, please specify the Git commit or release used in the analysis.
